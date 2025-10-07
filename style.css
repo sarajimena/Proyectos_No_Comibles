@@ -1,0 +1,198 @@
+.btn a.btn-big {
+    font-size: 2.2rem;
+    padding: 28px 70px;
+}
+
+.btn a.btn-si-big {
+    font-size: 3.2rem;
+    padding: 40px 120px;
+    background: linear-gradient(90deg, #ff0050 0%, #ff7a00 100%);
+    box-shadow: 0 20px 64px rgba(255,0,80,0.6);
+    border: 5px solid #ff0050;
+    z-index: 2;
+    animation: btnPulseBig 2.5s infinite alternate;
+    border-radius: 50px;
+    color: #fff;
+    font-weight: bold;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn a.btn-si {
+    /* Ajustes para mayor anchura y altura, y centralización */
+    font-size: 3rem; /* Aumentamos el tamaño de la fuente */
+    padding: 40px 80px; /* Aumentamos el padding para más anchura y altura */
+    background: linear-gradient(90deg, #ff0050 0%, #ff7a00 100%);
+    box-shadow: 0 16px 56px rgba(255,0,80,0.5);
+    border: 4px solid #ff0050;
+    z-index: 2;
+    animation: btnPulseBig 2.5s infinite alternate;
+    border-radius: 50px;
+    color: #fff;
+    font-weight: bold;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+/* ESTILO ESPECÍFICO PARA EL BOTÓN NO CUANDO ESTÁ DENTRO DE .btn */
+.btn a.btn-no {
+    font-size: 1.1rem; /* Pequeño */
+    padding: 10px 28px; /* Pequeño */
+    background: linear-gradient(90deg, #ff7a00 0%, #ff0050 100%); /* Colores invertidos */
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(255,0,80,0.2);
+    border: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: transform 0.15s, box-shadow 0.15s;
+    /* Asegúrate de que no tenga 'position: absolute' ni 'z-index' aquí */
+}
+
+body {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #181818 0%, #23272f 100%);
+    color: #fff;
+    overflow: hidden;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    top: -50px;
+    left: -50px;
+    width: 120vw;
+    height: 120vh;
+    background: radial-gradient(circle at 20% 30%, #ff0050 0%, transparent 60%),
+                radial-gradient(circle at 80% 70%, #ff7a00 0%, transparent 60%);
+    opacity: 0.18;
+    z-index: 0;
+    animation: bgMove 8s linear infinite alternate;
+}
+
+@keyframes bgMove {
+    0% { transform: scale(1) translateY(0); }
+    100% { transform: scale(1.05) translateY(30px); }
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    gap: 20px;
+    max-width: 400px;
+    margin: 20px auto;
+    background: rgba(34, 34, 34, 0.85);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.37);
+    padding: 32px 24px;
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 1.2s cubic-bezier(.68,-0.55,.27,1.55);
+}
+
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.container .tenor-gif-embed {
+    display: flex;
+    max-width: 180px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    margin-bottom: 10px;
+    animation: popIn 1.3s cubic-bezier(.68,-0.55,.27,1.55);
+}
+
+.gif-wrap {
+    width: 250px;
+    height: 210px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff; /* evita transparencias raras */
+}
+
+.gif-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0.7); }
+    80% { opacity: 1; transform: scale(1.08); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.container .btn {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 18px;
+    width: 100%;
+}
+
+.btn a {
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(90deg, #ff0050 0%, #ff7a00 100%);
+    padding: 12px 32px; /* Estilo base, que será sobrescrito por .btn-si y .btn-no */
+    font-size: 1.1rem; /* Estilo base */
+    border-radius: 50px;
+    font-weight: bold;
+    box-shadow: 0 4px 16px rgba(255,0,80,0.2);
+    border: none;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s, box-shadow 0.15s;
+    animation: btnPulse 2.5s infinite alternate;
+    /* Para que los botones se centren respecto a sí mismos en la línea,
+       sin tomar todo el espacio disponible por defecto */
+    flex-shrink: 0; 
+}
+
+@keyframes btnPulse {
+    0% { box-shadow: 0 4px 16px rgba(255,0,80,0.2); }
+    100% { box-shadow: 0 8px 32px rgba(255,0,80,0.4); }
+}
+
+@keyframes btnPulseBig {
+    0% { box-shadow: 0 16px 56px rgba(255,0,80,0.5); }
+    100% { box-shadow: 0 24px 80px rgba(255,0,80,0.7); }
+}
+
+.btn a:hover {
+    transform: scale(1.12) rotate(-2deg);
+    box-shadow: 0 12px 40px rgba(255,0,80,0.5);
+    background: linear-gradient(90deg, #ff7a00 0%, #ff0050 100%);
+    filter: brightness(1.15);
+}
+
+h1 {
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    font-size: 2.1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(255,0,80,0.15);
+    animation: textPop 1.5s cubic-bezier(.68,-0.55,.27,1.55);
+}
+
+@keyframes textPop {
+    0% { opacity: 0; transform: scale(0.7); }
+    80% { opacity: 1; transform: scale(1.08); }
+    100% { opacity: 1; transform: scale(1); }
+}
